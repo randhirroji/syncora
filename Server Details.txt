@@ -1,0 +1,3 @@
+ALTER TABLE `company_settings` ADD `lunch_start_time` VARCHAR(50) NULL AFTER `work_hour`, ADD `lunch_end_time` VARCHAR(50) NULL AFTER `lunch_start_time`, ADD `tea_start_time` VARCHAR(50) NULL AFTER `lunch_end_time`, ADD `tea_end_time` VARCHAR(50) NULL AFTER `tea_start_time`;
+
+ALTER TABLE `users` ADD `user_type_id` INT NULL AFTER `skype_id`;

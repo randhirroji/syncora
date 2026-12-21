@@ -1,0 +1,62 @@
+[29-Jul-2025 07:40:40 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[20-Nov-2025 07:31:36 UTC] PHP Fatal error:  Cannot redeclare App\Http\Controllers\CompaniesController::view() in /home4/gsoftware/public_html/management/app/Http/Controllers/CompaniesController.php on line 160
+[20-May-2026 07:07:34 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:07:41 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:07:47 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:07:57 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:08:11 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:09:04 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:09:08 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:09:45 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:10:19 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[20-May-2026 07:10:20 UTC] PHP Fatal error:  Uncaught Error: Call to a member function make() on array in /home4/gsoftware/public_html/management/public/index.php:49
+Stack trace:
+#0 /home4/gsoftware/public_html/management/index.php(20): require_once()
+#1 {main}
+  thrown in /home4/gsoftware/public_html/management/public/index.php on line 49
+[03-Jun-2026 10:56:58 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 10:57:06 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 10:59:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:03 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:06 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:15 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:16 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:31 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:32 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24
+[03-Jun-2026 11:00:34 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.0.2". You are running 7.4.33. in /home4/gsoftware/public_html/management/vendor/composer/platform_check.php on line 24

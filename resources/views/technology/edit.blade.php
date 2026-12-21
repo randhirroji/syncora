@@ -1,0 +1,99 @@
+@extends('layouts.backend')
+
+
+@section('css_after')
+
+@endsection
+
+@section('content')
+    <section class="page-header">
+        <div>
+          <h2>Edit Technology Stack</h2>
+          <p>Update technology skills and tools in your organization's stack.</p>
+          <div class="breadcrumb">Dashboard / Settings / Technology Stack / Edit</div>
+        </div>
+    </section>
+        
+    <section class="company-profile-content">
+        <form action="{{route('technology.update')}}" method="post"  enctype="multipart/form-data" onsubmit="return formValidation();">
+          @csrf
+          <input type="hidden" name="id" value="{{$details->id}}">
+          <div class="row g-4">
+            <div class="col-xl-12">
+              <div class="s-card form-card">
+                <h3>Technology Information</h3>
+                <div class="form-grid">
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <div class="form-field">
+                        <label for="name">Name <span class="req">*</span></label>
+                        <input type="text" class="form-input" id="name" name="name" value="{{$details->name}}">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-field">
+                        <label>Status <span class="req">*</span></label>
+                        <div class="status-radio-group">
+                          <label class="status-radio-item form-input @if($details->status == 1) active @endif" for="status_active">
+                            <input type="radio" id="status_active" name="status" value="1" @if($details->status == 1) checked @endif>
+                            <span class="status-radio-circle green"></span>
+                            <span class="status-radio-label">Active</span>
+                          </label>
+                          <label class="status-radio-item form-input @if($details->status == 0) active @endif" for="status_inactive">
+                            <input type="radio" id="status_inactive" name="status" value="0" @if($details->status == 0) checked @endif>
+                            <span class="status-radio-circle red"></span>
+                            <span class="status-radio-label">Inactive</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="company-profile-footer">
+            <div class="s-card security-notice">
+              <i class="fa-solid fa-shield-halved"></i> Your information is secure and encrypted.
+            </div>
+            <div class="company-actions">
+              <button type="submit" class="btn btn-primary">Submit <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <div class="mb-5">&nbsp;</div>
+        </form>
+    </section>
+
+@endsection
+
+
+@section('js_after')
+    
+    <script type="text/javascript">
+        document.querySelectorAll('.status-radio-item input[type="radio"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.status-radio-item').forEach(function(item) {
+                    item.classList.remove('active');
+                });
+                this.closest('.status-radio-item').classList.add('active');
+            });
+        });
+
+        function formValidation() {
+            isReturn = true;
+            var name = document.getElementById('name').value;
+
+            if(name){
+                document.getElementById('name').classList.remove('dangerBoader');
+            }else{
+                document.getElementById('name').classList.add('dangerBoader');
+                isReturn = false;
+            }
+            return isReturn;
+        }
+    </script>
+
+@endsection
