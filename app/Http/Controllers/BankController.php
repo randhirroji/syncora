@@ -22,12 +22,15 @@ class BankController extends Controller
         $query = Company_bank::select(['company_banks.*','countries.name as country_name','companies.name as company_name'])
                 ->leftJoin('countries', 'countries.id', '=', 'company_banks.country_id')
                 ->leftJoin('companies', 'companies.id', '=', 'company_banks.company_id');
+        $companyId = $this->applyCompanyFilter($query, 'company_banks.company_id', $request, 'global');
         $status = $this->applyStatusFilter($query, 'company_banks.status', $request);
-        $search = $this->applyTableSearch($query, ['company_banks.name', 'countries.name'], $request);
+        $search = $this->applyTableSearch($query, ['company_banks.name', 'countries.name', 'companies.name'], $request);
         $data['list'] = $query->orderBy('company_banks.created_at','DESC')->paginate($perPage)->withQueryString();
         $data['search'] = $search;
         $data['per_page'] = $perPage;
         $data['status'] = $status;
+        $data['company_id'] = $companyId;
+        $data['company_options'] = $this->getCompanyFilterOptions();
         $data['total_count'] = Company_bank::count();
         $data['active_count'] = Company_bank::where('status',1)->count();
         $data['country_list'] = Company_bank::select(['company_banks.country_id','countries.name as name'])

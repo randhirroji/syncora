@@ -5,6 +5,8 @@ use App\Models\User_role_access;
 use App\Models\User_access;
 use App\Models\Role_access;
 use App\Models\Role_common_access;
+use App\Models\Page_placeholder;
+use Illuminate\Support\Facades\Schema;
 
 function change_date_format($date){
     $date_array = explode('/', $date);
@@ -153,6 +155,7 @@ if(!function_exists('isUserPermitted')){
 
 
 
+
 if(!function_exists('isUserProjectPermitted')){
     function isUserProjectPermitted($type, $role_id,$action){
 
@@ -193,4 +196,74 @@ if(!function_exists('isUserProjectPermitted')){
     }
 
 }
+
+if (!function_exists('normalize_placeholder_page_url')) {
+    function normalize_placeholder_page_url(?string $url = null): string
+    {
+        return Page_placeholder::normalizePageUrl($url);
+    }
+}
+
+if (!function_exists('get_page_placeholders')) {
+    function get_page_placeholders(?string $pageUrl = null): array
+    {
+        try {
+            if (!Schema::hasTable('page_placeholders')) {
+                return [];
+            }
+
+            $currentPath = $pageUrl !== null
+                ? $pageUrl
+                : (app()->bound('request') ? request()->path() : '/');
+            $normalizedPage = Page_placeholder::normalizePageUrl($currentPath);
+
+            $candidates = array_values(array_unique([$normalizedPage, '*']));
+            $rows = Page_placeholder::where('status', 1)
+                ->where(function ($q) use ($candidates) {
+                    $q->whereIn('page_url', $candidates)
+                      ->orWhere('page_url', 'like', '%{%');
+                })
+                ->get(['page_url', 'field_key', 'placeholder_text', 'id'])
+                ->filter(function ($row) use ($normalizedPage) {
+                    if ($row->page_url === '*' || $row->page_url === $normalizedPage) {
+                        return true;
+                    }
+                    if (!str_contains($row->page_url, '{')) {
+                        return false;
+                    }
+                    $pattern = preg_replace('/\\\\\{[^}]+\\\\\}/', '[^/]+', preg_quote($row->page_url, '#'));
+                    return (bool) preg_match('#^' . $pattern . '$#', $normalizedPage);
+                });
+
+            if ($rows->isEmpty()) {
+                return [];
+            }
+
+            $sorted = $rows->sortBy(function ($row) {
+                return ($row->page_url === '*' ? 0 : 1) * 1000000000 + (int) $row->id;
+            });
+
+            $map = [];
+            foreach ($sorted as $row) {
+                $key = trim((string) $row->field_key);
+                if ($key !== '') {
+                    $map[$key] = (string) $row->placeholder_text;
+                }
+            }
+
+            return $map;
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
+}
+
+if (!function_exists('page_placeholder')) {
+    function page_placeholder(string $fieldKey, string $default = '', ?string $pageUrl = null): string
+    {
+        $map = get_page_placeholders($pageUrl);
+        return array_key_exists($fieldKey, $map) ? $map[$fieldKey] : $default;
+    }
+}
+
 

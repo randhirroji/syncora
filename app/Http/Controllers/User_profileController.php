@@ -253,6 +253,11 @@ class User_profileController extends Controller
                             'contact_no' => 'required',
                             'p_postal_address' => 'required'
                         ]);
+
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'profile_image', false, null, 'profile image')) {
+            return $errorResponse;
+        }
+
         $input = $request->all();
 
         // dd($input);
@@ -262,26 +267,12 @@ class User_profileController extends Controller
             $saveData = [];
 
             if ($image = $request->file('profile_image')){
-                $saveData['profile_image'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/user_images/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['profile_image']);
-
-
-                $destinationPath = public_path('/uploads/user_images');
-                $image->move($destinationPath, $saveData['profile_image']);
-
-                if($loginCheck->profile_image){
-                    if (file_exists(public_path('uploads/user_images/'.$loginCheck->profile_image))) {
-                        unlink(public_path('uploads/user_images/'.$loginCheck->profile_image));
-                    }
-                    if (file_exists(public_path('uploads/user_images/thumbnail/'.$loginCheck->profile_image))) {
-                        unlink(public_path('uploads/user_images/thumbnail/'.$loginCheck->profile_image));
-                    }
+                $fileName = $this->storeCompanyIconFile($image, $loginCheck->profile_image, 'user_images');
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['profile_image' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
                 }
+                $saveData['profile_image'] = $fileName;
             }
 
             $saveData['dob'] = $request->dob;
@@ -423,11 +414,7 @@ class User_profileController extends Controller
         }else{
             $country_id = $data['details']->c_country;
         }
-        $data['account_list'] = User_account::select(['user_accounts.*','company_banks.name as bank_name','company_holding_types.name as account_type','company_account_types.name as account_holder_type'])
-                    ->leftJoin('company_banks', 'company_banks.id', '=', 'user_accounts.bank_name')
-                    ->leftJoin('company_holding_types', 'company_holding_types.id', '=', 'user_accounts.account_type')
-                    ->leftJoin('company_account_types', 'company_account_types.id', '=', 'user_accounts.account_holder_type')
-                    ->where('user_accounts.user_id',session()->get('pmz_user_id'))->get();
+        $data['account_list'] = User_account::forUserWithLookups(session()->get('pmz_user_id'));
         $data['bank_list'] = Company_bank::where('status',1)->get();
         $data['holding_type_list'] = Company_holding_type::where('status',1)->get();
         $data['account_type_list'] = Company_account_type::where('status',1)->get();
@@ -574,9 +561,7 @@ class User_profileController extends Controller
         
         $data['communication_count'] = User_communication::where('user_id',session()->get('pmz_user_id'))->count();
 
-        $data['user_technology_list'] = User_technology::select(['user_technologies.*','technologies.name as technology_name'])
-                ->leftJoin('technologies', 'technologies.id', '=', 'user_technologies.name')
-                ->where('user_technologies.user_id',session()->get('pmz_user_id'))->get();
+        $data['user_technology_list'] = User_technology::forUserWithLookups(session()->get('pmz_user_id'));
 
         $data['technology_list'] = Technology::where('company_id',session()->get('pmz_user_company_id'))->where('status',1)->get();
 

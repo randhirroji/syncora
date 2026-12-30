@@ -509,8 +509,8 @@ class EmployeeController extends Controller
             $data['details']->c_city = ($country)?$country->name:'';
         }
 
-        $data['account_list'] = User_account::where('user_id',$id)->get();
-        $data['technology_list'] = User_technology::where('user_id',$id)->get();
+        $data['account_list'] = User_account::forUserWithLookups($id);
+        $data['technology_list'] = User_technology::forUserWithLookups($id);
         $data['location_list'] = User_location::where('user_id',$id)->get();
         $data['communication_list'] = User_communication::where('user_id',$id)->get();
         $data['asset_list'] = User_asset::select(['user_assets.*','user_asset_types.name as asset_type_name'])
@@ -1121,11 +1121,7 @@ class EmployeeController extends Controller
         }else{
             $country_id = $data['details']->c_country;
         }
-        $data['account_list'] = User_account::select(['user_accounts.*','company_banks.name as bank_name','company_banks.id as bank_id','company_holding_types.name as account_type','company_holding_types.id as account_type_id','company_account_types.name as account_holder_type','company_account_types.id as account_holder_type_id'])
-                    ->leftJoin('company_banks', 'company_banks.id', '=', 'user_accounts.bank_name')
-                    ->leftJoin('company_holding_types', 'company_holding_types.id', '=', 'user_accounts.account_type')
-                    ->leftJoin('company_account_types', 'company_account_types.id', '=', 'user_accounts.account_holder_type')
-                    ->where('user_accounts.user_id',$user_id)->get();
+        $data['account_list'] = User_account::forUserWithLookups($user_id);
         $data['bank_list'] = Company_bank::where('status',1)->get();
         $data['holding_type_list'] = Company_holding_type::where('status',1)->get();
         $data['account_type_list'] = Company_account_type::where('status',1)->get();
@@ -1233,9 +1229,7 @@ class EmployeeController extends Controller
         
         $data['communication_count'] = User_communication::where('user_id',$user_id)->count();
 
-        $data['user_technology_list'] = User_technology::select(['user_technologies.*','technologies.name as technology_name'])
-                ->leftJoin('technologies', 'technologies.id', '=', 'user_technologies.name')
-                ->where('user_technologies.user_id',$user_id)->get();
+        $data['user_technology_list'] = User_technology::forUserWithLookups($user_id);
 
         $data['technology_list'] = Technology::where('company_id',session()->get('pmz_user_company_id'))->where('status',1)->get();
 

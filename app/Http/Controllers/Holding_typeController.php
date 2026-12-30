@@ -22,12 +22,15 @@ class Holding_typeController extends Controller
         $query = Company_holding_type::select(['company_holding_types.*','countries.name as country_name','companies.name as company_name'])
                 ->leftJoin('countries', 'countries.id', '=', 'company_holding_types.country_id')
                 ->leftJoin('companies', 'companies.id', '=', 'company_holding_types.company_id');
+        $companyId = $this->applyCompanyFilter($query, 'company_holding_types.company_id', $request, 'global');
         $status = $this->applyStatusFilter($query, 'company_holding_types.status', $request);
-        $search = $this->applyTableSearch($query, ['company_holding_types.name', 'countries.name'], $request);
+        $search = $this->applyTableSearch($query, ['company_holding_types.name', 'countries.name', 'companies.name'], $request);
         $data['list'] = $query->orderBy('company_holding_types.created_at','DESC')->paginate($perPage)->withQueryString();
         $data['search'] = $search;
         $data['per_page'] = $perPage;
         $data['status'] = $status;
+        $data['company_id'] = $companyId;
+        $data['company_options'] = $this->getCompanyFilterOptions();
         $data['total_count'] = Company_holding_type::count();
         $data['active_count'] = Company_holding_type::where('status',1)->count();
         $data['country_list'] = Company_holding_type::select(['company_holding_types.country_id','countries.name as name'])

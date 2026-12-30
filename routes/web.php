@@ -123,6 +123,7 @@
     use App\Http\Controllers\NotificationController;
 
     use App\Http\Controllers\Social_media_platformController;
+    use App\Http\Controllers\Page_placeholderController;
     use App\Http\Controllers\Posting_calendar_typeController;
     use App\Http\Controllers\Posting_calendarController;
 
@@ -1143,6 +1144,14 @@
 
         Route::get('/email_footer', [Email_footerController::class, 'list'])->name('email_footer');
         Route::post('/email_footer/update', [Email_footerController::class, 'update'])->name('email_footer.update');
+
+        Route::get('/page-placeholder', [Page_placeholderController::class, 'list'])->name('page_placeholder');
+        Route::get('/page-placeholder/add', [Page_placeholderController::class, 'add'])->name('page_placeholder.add');
+        Route::post('/page-placeholder/save', [Page_placeholderController::class, 'save'])->name('page_placeholder.save');
+        Route::get('/page-placeholder/edit', [Page_placeholderController::class, 'edit'])->name('page_placeholder.edit');
+        Route::post('/page-placeholder/update', [Page_placeholderController::class, 'update'])->name('page_placeholder.update');
+        Route::get('/page-placeholder/delete', [Page_placeholderController::class, 'delete'])->name('page_placeholder.delete');
+        Route::get('/page-placeholder/change', [Page_placeholderController::class, 'change'])->name('page_placeholder.change');
 
 
         Route::get('/report/month', [ReportsController::class, 'month'])->name('report.month');

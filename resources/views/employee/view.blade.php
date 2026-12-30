@@ -749,7 +749,7 @@
                                         @foreach ($technology_list as $key=>$row)
                                             <tr>
                                                 <td><input type="checkbox"></td>
-                                                <td>{{$row->name}}</td>
+                                                <td>{{ $row->technology_name ?: $row->name }}</td>
                                                 <td>{{$row->rate}}</td>
                                                 <td>
                                                     @if($row->status == 1)
@@ -782,10 +782,10 @@
                                 <thead>
                                     <tr>
                                         <th><input type="checkbox"></th>
-                                        <th>Device Type</th>
+                                        <th>Location Name</th>
                                         <th>Latitude</th>
                                         <th>Longitude</th>
-                                        <th>Created At</th>
+                                        <th>Is Primary</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -793,10 +793,16 @@
                                         @foreach ($location_list as $key=>$row)
                                             <tr>
                                                 <td><input type="checkbox"></td>
-                                                <td>{{$row->device_type}}</td>
+                                                <td>{{$row->location_name}}</td>
                                                 <td>{{$row->latitude}}</td>
                                                 <td>{{$row->longitude}}</td>
-                                                <td>{{$row->created_at}}</td>
+                                                <td>
+                                                    @if($row->is_primary == 1)
+                                                        <span class="status active-s"><span>&#9679;</span> Yes</span>
+                                                    @else
+                                                        <span class="status inactive-s"><span>&#9679;</span> No</span>
+                                                    @endif
+                                                </td>
                                             </tr>
                                         @endforeach
                                     @endif

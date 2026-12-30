@@ -544,6 +544,11 @@ class SyncoraBranchPaginationTest extends TestCase
         $companyOfficialView->assertSee('<div class="form-merge">', false);
         $companyOfficialView->assertDontSee('col-md-3 custom-col', false);
         $companyOfficialView->assertSee('IT Services');
+        $companyOfficialView->assertSee('CMP-0009');
+        $companyOfficialView->assertSee('Company Type');
+        $companyOfficialView->assertSee('Industry');
+        $companyOfficialView->assertSee('Employees');
+        $companyOfficialView->assertSee('Verified');
 
         $branchView = $this->withSession($session)->get('/branch/view?id=7');
         $branchView->assertStatus(200);

@@ -21,13 +21,16 @@ class Account_typeController extends Controller
         $query = Company_account_type::select(['company_account_types.*','countries.name as country_name','companies.name as company_name'])
                 ->leftJoin('countries', 'countries.id', '=', 'company_account_types.country_id')
                 ->leftJoin('companies', 'companies.id', '=', 'company_account_types.company_id');
+        $companyId = $this->applyCompanyFilter($query, 'company_account_types.company_id', $request, 'global');
         $perPage = $this->getPerPage($request);
         $status = $this->applyStatusFilter($query, 'company_account_types.status', $request);
-        $search = $this->applyTableSearch($query, ['company_account_types.name', 'countries.name'], $request);
+        $search = $this->applyTableSearch($query, ['company_account_types.name', 'countries.name', 'companies.name'], $request);
         $data['list'] = $query->orderBy('company_account_types.created_at','DESC')->paginate($perPage)->withQueryString();
         $data['search'] = $search;
         $data['per_page'] = $perPage;
         $data['status'] = $status;
+        $data['company_id'] = $companyId;
+        $data['company_options'] = $this->getCompanyFilterOptions();
         $data['total_count'] = Company_account_type::count();
         $data['active_count'] = Company_account_type::where('status',1)->count();
         $data['country_list'] = Company_account_type::select(['company_account_types.country_id','countries.name as name'])

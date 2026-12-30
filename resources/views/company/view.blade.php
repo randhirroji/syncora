@@ -28,44 +28,62 @@
         @if($type =='' || $type == 'official')
             <div class="row g-4">
                 <div class="col-xl-4 custom-col">
+                    @php
+                        $hasCompanyLogo = !empty($details->logo) && file_exists(public_path('uploads/company/' . $details->logo));
+                        $companyLogoSrc = $hasCompanyLogo ? asset('uploads/company/' . $details->logo) : asset('uploads/avatar1.png');
+                    @endphp
                     <div class="s-card company-card">
                         <div class="company-cover">
-                            <div class="company-building">
-                                <img src="<?php echo ($details->logo)?asset('').'uploads/company/'.$details->logo : asset('').'uploads/avatar1.png'; ?>" style="width: 100%;" alt="Business Logo">
+                            <div class="company-building" style="overflow: hidden;">
+                                <img src="{{ $companyLogoSrc }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" alt="Business Logo">
                             </div>
                         </div>
                         <div class="company-info">
-                            <h3 style="flex-wrap: wrap; justify-content: space-between;">
+                            <h3 style="flex-wrap: wrap;">
                                 <span>{{$details->name}}</span>
-                                @if($details->status == 1)
-                                    <span class="status active-s"><span>&#9679;</span> Active</span>
+                                @if($details->date_of_incorporation)
+                                    @if(($details->is_verified ?? 0) == 1)
+                                        <span class="status verified-s">Verified</span>
+                                    @else
+                                        <span class="status unverified-s">Not Verified</span>
+                                    @endif
                                 @else
-                                    <span class="status inactive-s"><span>&#9679;</span> Inactive</span>
+                                    <span class="status inactive-s">Pending</span>
                                 @endif
                             </h3>
-                            <p>{{$details->email}}</p>
+                            <p>Building innovative solutions for a better tomorrow.</p>
                             <div class="company-details">
-                                @if($details->business_type_name)
-                                    <div class="detail-row">
-                                        <span>Company Type</span>
-                                        <strong>{{$details->business_type_name}}</strong>
-                                    </div>
-                                @endif
                                 <div class="detail-row">
-                                    <span>Valid Till</span>
-                                    <strong>{{$details->valid_till}}</strong>
+                                    <span>Company ID</span>
+                                    <strong>CMP-{{ str_pad((string) $details->id, 4, '0', STR_PAD_LEFT) }}</strong>
                                 </div>
                                 <div class="detail-row">
-                                    <span>Contact</span>
-                                    <strong>{{ $details->country_phonecode ? '+' . $details->country_phonecode . ' ' : '' }}{{$details->contact}}</strong>
+                                    <span>Company Type</span>
+                                    <strong>{{$details->business_type_name ?: '-'}}</strong>
                                 </div>
                                 <div class="detail-row">
-                                    <span>Email</span>
-                                    <a href="mailto:{{$details->email}}" style="word-break: break-all; text-align: right;">{{$details->email}}</a>
+                                    <span>Industry</span>
+                                    <strong>{{$details->industry ?: '-'}}</strong>
                                 </div>
                                 <div class="detail-row">
-                                    <span>Created</span>
-                                    <strong>{{ $details->created_at ? date('dS M, Y', strtotime($details->created_at)) : '' }}</strong>
+                                    <span>Employees</span>
+                                    <strong>{{$details->number_of_employees ?: '-'}}</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Website</span>
+                                    @if(!empty($details->website))
+                                        <a href="{{ preg_match('#^https?://#i', trim((string) $details->website)) ? $details->website : 'https://' . $details->website }}" target="_blank" rel="noopener noreferrer" style="word-break: break-all; text-align: right;">{{$details->website}}</a>
+                                    @else
+                                        <strong>-</strong>
+                                    @endif
+                                </div>
+                                <div class="detail-row">
+                                    <span>Status</span>
+                                    @if($details->status == 1)
+                                        <span class="status active-s"><span>&#9679;</span> Active</span>
+                                    @else
+                                        <span class="status inactive-s"><span>&#9679;</span> Inactive</span>
+                                    @endif
                                 </div>
                             </div>
                         </div>

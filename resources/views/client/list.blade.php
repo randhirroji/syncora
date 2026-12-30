@@ -124,13 +124,8 @@
                                     <a href="{{route('client.edit',['id'=>$row->id])}}" class="act edit"><i class="fa-solid fa-pen"></i></a>
                                 @endif
                                 <a href="{{route('client.change_password',['id'=>$row->id])}}" class="act view" onclick="return confirm('Are you sure?');"><i class="fa-solid fa-key"></i></a>
-                              <div class="more-wrap">
-                                <button class="act more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                                <div class="more-menu">
-                                  <a href="{{route('client.download',['id'=>$row->id])}}" class="more-action"><i class="fa-solid fa-download"></i></a>
+                              <a href="{{route('client.download',['id'=>$row->id])}}" class="more-action"><i class="fa-solid fa-download"></i></a>
                                   <a href="{{route('client_details',$row->id)}}" class="more-action"><i class="fa-solid fa-circle-info"></i></a>
-                                </div>
-                              </div>
                             </div>
                           </td>
                         </tr>

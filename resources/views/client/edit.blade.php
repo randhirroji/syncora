@@ -107,8 +107,10 @@
                           @if($details->profile_image)
                             <img src="{{ asset('uploads/client/'.$details->profile_image) }}" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 10px;">
                           @endif
-                          <input type="file" class="form-input" name="profile_image" id="profile_image" accept="image/*">
+                          <input type="file" class="form-input" name="profile_image" id="profile_image" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp">
                         </div>
+                        <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                        <small id="profile_image_error" class="text-danger d-none mt-1"></small>
                       </div>
                     </div>
                   </div>
@@ -312,6 +314,10 @@
                 isReturn = false;
             }
 
+            if (!validateAllowedImageFile('profile_image', 'profile_image_error', true, false, 'profile logo')) {
+                isReturn = false;
+            }
+
             return isReturn;
         }
     </script>
@@ -394,4 +400,10 @@
             $(this).find('input[type="radio"]').prop('checked', true);
         });
     </script>
+    @include('partials.company_icon_validation', [
+        'iconInputId' => 'profile_image',
+        'iconErrorId' => 'profile_image_error',
+        'iconRequired' => false,
+        'iconLabel' => 'profile logo',
+    ])
 @endsection

@@ -38,23 +38,27 @@
                   <div class="company-details">
                     <div class="detail-row">
                       <span>Company ID</span>
-                      <strong>CMP-2026-001</strong>
+                      <strong>CMP-{{ str_pad((string) $details->id, 4, '0', STR_PAD_LEFT) }}</strong>
                     </div>
                     <div class="detail-row">
                       <span>Company Type</span>
-                      <strong>Private Limited</strong>
+                      <strong>{{$details->business_type_name ?: '-'}}</strong>
                     </div>
                     <div class="detail-row">
                       <span>Industry</span>
-                      <strong>Technology</strong>
+                      <strong>{{$details->industry ?: '-'}}</strong>
                     </div>
                     <div class="detail-row">
                       <span>Employees</span>
-                      <strong>50 - 100</strong>
+                      <strong>{{$details->number_of_employees ?: '-'}}</strong>
                     </div>
                     <div class="detail-row">
                       <span>Website</span>
-                      <a href="#">https://nextsolutions.com</a>
+                      @if(!empty($details->website))
+                          <a href="{{ preg_match('#^https?://#i', trim((string) $details->website)) ? $details->website : 'https://' . $details->website }}" target="_blank" rel="noopener noreferrer" style="word-break: break-all; text-align: right;">{{$details->website}}</a>
+                      @else
+                          <strong>-</strong>
+                      @endif
                     </div>
                   </div>
                 </div>
@@ -204,7 +208,9 @@
             <div class="app-modal-body">                
                 <div class="form-field" style="margin-bottom: 16px;">
                   <label for="logo">Icon <span class="req">*</span></label>
-                  <input class="form-input" id="logo" type="file" name="logo" />
+                  <input class="form-input" id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp" />
+                  <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                  <small id="logoError" class="text-danger d-none mt-1"></small>
                 </div>
             </div>
             <div class="app-modal-footer">
@@ -253,6 +259,7 @@
 
 
 @section('js_after')
+    @include('partials.company_icon_validation', ['iconRequired' => true])
     <script type="text/javascript">
         function openEditModal(){
           let modal = new bootstrap.Modal(document.getElementById('openModal'));
@@ -260,7 +267,7 @@
         }
 
         function formValidation() {
-          
+          return validateCompanyIconFile(true, true);
         }
 
         function openModal(){

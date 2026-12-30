@@ -94,23 +94,21 @@ class HolidayController extends Controller
                             't_start' => 'required',
                             't_end' => 'required'
                         ]);
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'holiday_image', false, null, 'holiday image')) {
+            return $errorResponse;
+        }
         // $loginCheck = Holiday::where('title',$request->title)->first();
 
         if (1){
 
             $saveData = [];
             if ($image = $request->file('holiday_image')){
-                $saveData['holiday_image'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/holiday_image/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['holiday_image']);
-
-
-                $destinationPath = public_path('/uploads/holiday_image');
-                $image->move($destinationPath, $saveData['holiday_image']);
+                $fileName = $this->storeCompanyIconFile($image, null, 'holiday_image');
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['holiday_image' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
+                }
+                $saveData['holiday_image'] = $fileName;
             }
             $saveData['company_id'] = session()->get('pmz_user_company_id');
             $saveData['financial_year_id'] = $request->financial_year_id;
@@ -155,6 +153,10 @@ class HolidayController extends Controller
                             't_end' => 'required'
                         ]);
 
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'holiday_image', false, null, 'holiday image')) {
+            return $errorResponse;
+        }
+
         $input = $request->all();
         $loginCheck = Holiday::where('id',$request->id)->first();
 
@@ -162,26 +164,12 @@ class HolidayController extends Controller
 
             $saveData = [];
             if ($image = $request->file('holiday_image')){
-                $saveData['holiday_image'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/holiday_image/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['holiday_image']);
-
-
-                $destinationPath = public_path('/uploads/holiday_image');
-                $image->move($destinationPath, $saveData['holiday_image']);
-
-                if($loginCheck->holiday_image){
-                    if (file_exists(public_path('uploads/holiday_image/'.$loginCheck->holiday_image))) {
-                        unlink(public_path('uploads/holiday_image/'.$loginCheck->holiday_image));
-                    }
-                    if (file_exists(public_path('uploads/holiday_image/thumbnail/'.$loginCheck->holiday_image))) {
-                        unlink(public_path('uploads/holiday_image/thumbnail/'.$loginCheck->holiday_image));
-                    }
+                $fileName = $this->storeCompanyIconFile($image, $loginCheck->holiday_image, 'holiday_image');
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['holiday_image' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
                 }
+                $saveData['holiday_image'] = $fileName;
             }
             $saveData['holiday_master_id'] = $request->holiday_master_id;
             $saveData['financial_year_id'] = $request->financial_year_id;

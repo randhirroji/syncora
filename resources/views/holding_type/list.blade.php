@@ -67,10 +67,12 @@
         <div class="table-head">
           <h3>All Account Holding Types</h3>
           <div class="filters">
-            @include('partials.status_filter')
             @if(session()->get('pmz_user_type') == 'super_admin')
+                @include('partials.company_status_filter', ['action' => route('holding_type'), 'formId' => 'holdingTypeFilterForm'])
                 <a href="javascript:void(0);" class="select" onclick="openExportModal();"><i class="fa-solid fa-file-import"></i> Import CSV</a>
                 <a href="{{asset('')}}sample_csv/holding_type.csv" download="holding_type.csv" class="select" onclick="return confirm('Are you sure?');"><i class="fa-solid fa-download"></i> Download Sample CSV</a>
+            @else
+                @include('partials.status_filter')
             @endif
           </div>
         </div>
@@ -96,7 +98,7 @@
                         <tr>
                           <td><input type="checkbox"></td>
                           @if(session()->get('pmz_user_type') == 'super_admin')
-                            <td>{{$row->company_name}}</td>
+                            <td>{{$row->company_name ?: 'Syncora Admin'}}</td>
                           @endif
                           <td>{{$row->country_name}}</td>
                           <td>{{$row->name}}</td>

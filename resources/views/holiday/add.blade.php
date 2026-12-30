@@ -69,7 +69,9 @@
                     <div class="col-md-6">
                         <div class="form-field">
                             <label for="holiday_image">Upload File</label>
-                            <input class="form-input" id="holiday_image" name="holiday_image" type="file" placeholder="" value="" />
+                            <input class="form-input" id="holiday_image" name="holiday_image" type="file" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp" />
+                            <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                            <small id="holiday_image_error" class="text-danger d-none mt-1"></small>
                         </div>
                     </div>
                     
@@ -417,6 +419,10 @@
                 isReturn = false;
             }
 
+            if (!validateAllowedImageFile('holiday_image', 'holiday_image_error', true, false, 'holiday image')) {
+                isReturn = false;
+            }
+
             return isReturn;
         }
     </script>
@@ -562,4 +568,10 @@
                 console.error(error);
             });
     </script>
+    @include('partials.company_icon_validation', [
+        'iconInputId' => 'holiday_image',
+        'iconErrorId' => 'holiday_image_error',
+        'iconRequired' => false,
+        'iconLabel' => 'holiday image',
+    ])
 @endsection

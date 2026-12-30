@@ -54,34 +54,18 @@ class Company_profileController extends Controller
 
     public function updateCompanyIcon(Request $request){
 
-        $input = $request->all();
-        // dd($input);
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'logo', true, 'company.official')) {
+            return $errorResponse;
+        }
+
         $loginCheck = Company::where('id',session()->get('pmz_user_id'))->first();
-        if ($loginCheck){
-            if ($image = $request->file('logo')){
-                $saveData = [];
-                $saveData['logo'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/company/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['logo']);
-
-
-                $destinationPath = public_path('/uploads/company');
-                $image->move($destinationPath, $saveData['logo']);
-
-                if($loginCheck->logo){
-                    if (file_exists(public_path('uploads/company/'.$loginCheck->logo))) {
-                        unlink(public_path('uploads/company/'.$loginCheck->logo));
-                    }
-                    if (file_exists(public_path('uploads/company/thumbnail/'.$loginCheck->logo))) {
-                        unlink(public_path('uploads/company/thumbnail/'.$loginCheck->logo));
-                    }
-                }
-                $loginCheck->update($saveData);
+        if ($loginCheck && ($image = $request->file('logo'))) {
+            $fileName = $this->storeCompanyIconFile($image, $loginCheck->logo);
+            if ($fileName === null) {
+                toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                return redirect()->route('company.official');
             }
+            $loginCheck->update(['logo' => $fileName]);
         }
         toastr()->success('Profile successfully changed.');
         return redirect()->route('company.official');

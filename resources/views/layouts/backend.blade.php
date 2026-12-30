@@ -79,7 +79,8 @@
                                     request()->is('account_type*') ||
                                     request()->is('social-media-platform*') ||
                                     request()->is('email_content*') ||
-                                    request()->is('email_footer*') 
+                                    request()->is('email_footer*') ||
+                                    request()->is('page-placeholder*')
                                     ? 'active' : '' }}" 
                                aria-expanded="false">
                         
@@ -161,6 +162,14 @@
                                        class="{{ request()->is('email_footer*') ? 'active' : '' }}">
                                         <span class="icon"><i class="fa-solid fa-signature"></i></span>
                                         <span>Email Data</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="{{ route('page_placeholder') }}"
+                                       class="{{ request()->is('page-placeholder*') ? 'active' : '' }}">
+                                        <span class="icon"><i class="fa-solid fa-i-cursor"></i></span>
+                                        <span>Page Placeholders</span>
                                     </a>
                                 </li>
                         
@@ -1377,6 +1386,7 @@
             }
         </style>
         @yield('js_after')
+        @include('partials.page_placeholders_script')
 
         <script type="text/javascript">
             

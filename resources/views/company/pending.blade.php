@@ -74,6 +74,7 @@
                     <!--<th>Contact Number</th>-->
                     <th>Valid Till</th>
                     <!-- <th>Is Verified</th> -->
+                    <th>Verification status</th>
                     <th>Status</th>
                     <th>Action</th>
                 </tr>
@@ -92,6 +93,7 @@
                             </td>
                             <!--<td>{{$row->contact}}</td>-->
                             <td>{{date('dS M, Y', strtotime($row->valid_till))}}</td>
+                            <td><span class="status inactive-s">Pending</span></td>
                             <!-- <td>
                                 <a href="{{route('companies.is_verified',['id'=>$row->id])}}" title="Click to change status" style="text-decoration: none;" onclick="return confirm('Do you realy want to change status?');">
                                     @if($row->is_verified == 1)
@@ -114,13 +116,8 @@
                                 <div class="actions">
                                     <a href="{{route('companies.edit',['id'=>$row->id])}}" class="act edit"><i class="fa-solid fa-pen"></i></a>
                                     <a href="{{route('companies.view',['id'=>$row->id])}}" class="act view"><i class="fa-regular fa-eye"></i></a>
-                                      <div class="more-wrap">
-                                        <button class="act more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                                        <div class="more-menu">
-                                          <a href="{{route('companies.sendMail',['id'=>$row->id,'type'=>2])}}" class="more-action" onclick="return confirm('Are you sure?');"><i class="fa-solid fa-arrows-rotate"></i></a>
-                                          <a href="{{route('companies.view',['id'=>$row->id,'type' => 'communication'])}}" class="more-action"><i class="fa-solid fa-comment"></i><span class="count-badge">{{$row->communication}}</span></a>
-                                        </div>
-                                      </div>
+                                    <a href="{{route('companies.sendMail',['id'=>$row->id,'type'=>2])}}" class="act view" onclick="return confirm('Are you sure?');"><i class="fa-solid fa-arrows-rotate"></i></a>
+                                    <a href="{{route('companies.view',['id'=>$row->id,'type' => 'communication'])}}" class="more-action"><i class="fa-solid fa-comment"></i><span class="count-badge">{{$row->communication}}</span></a>
                                 </div>
                             </td>
                         </tr>

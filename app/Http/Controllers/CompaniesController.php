@@ -134,6 +134,10 @@ class CompaniesController extends Controller
                             'contact' => 'required'
                         ]);
 
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'logo', false)) {
+            return $errorResponse;
+        }
+
         $loginCheck = Company::where('email',$request->email)->first();
 
         if (!$loginCheck){
@@ -141,17 +145,12 @@ class CompaniesController extends Controller
             $verification_code = md5(uniqid().$request->email);
             $saveData = [];
             if ($image = $request->file('logo')){
-                $saveData['logo'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/company/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['logo']);
-
-
-                $destinationPath = public_path('/uploads/company');
-                $image->move($destinationPath, $saveData['logo']);
+                $fileName = $this->storeCompanyIconFile($image);
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['logo' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
+                }
+                $saveData['logo'] = $fileName;
             }
             $saveData['name'] = $request->name;
             $saveData['valid_till'] = $request->valid_till;
@@ -218,6 +217,11 @@ class CompaniesController extends Controller
         $validatedData = $request->validate([
                             'name' => 'required'
                         ]);
+
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'logo', false)) {
+            return $errorResponse;
+        }
+
         $loginCheck = Company::where(
             [
                 'id'=> $request->id
@@ -229,26 +233,12 @@ class CompaniesController extends Controller
 
             $saveData = [];
             if ($image = $request->file('logo')){
-                $saveData['logo'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/company/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['logo']);
-
-
-                $destinationPath = public_path('/uploads/company');
-                $image->move($destinationPath, $saveData['logo']);
-
-                if($loginCheck->logo){
-                    if (file_exists(public_path('uploads/company/'.$loginCheck->logo))) {
-                        unlink(public_path('uploads/company/'.$loginCheck->logo));
-                    }
-                    if (file_exists(public_path('uploads/company/thumbnail/'.$loginCheck->logo))) {
-                        unlink(public_path('uploads/company/thumbnail/'.$loginCheck->logo));
-                    }
+                $fileName = $this->storeCompanyIconFile($image, $loginCheck->logo);
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['logo' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
                 }
+                $saveData['logo'] = $fileName;
                 $loginCheck->update($saveData);
             }
             $saveData['name'] = $request->name;

@@ -173,13 +173,8 @@
                                     <a href="{{route('employee.edit',['id'=>$row->id])}}" class="act edit"><i class="fa-solid fa-pen"></i></a>
                                   @endif
                                   <a href="{{route('employee.view',['id'=>$row->id])}}" class="act view"><i class="fa-regular fa-eye"></i></a>
-                                  <div class="more-wrap">
-                                    <button class="act more-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                                    <div class="more-menu">
-                                      <a href="{{route('employee.view',['id'=>$row->id,'type' => 'communication'])}}" class="more-action"><i class="fa-solid fa-comment"></i><span class="count-badge">{{$row->communication}}</span></a></a>
+                                  <a href="{{route('employee.view',['id'=>$row->id,'type' => 'communication'])}}" class="more-action"><i class="fa-solid fa-comment"></i><span class="count-badge">{{$row->communication}}</span></a></a>
                                       <a href="{{route('employee.role_history',['id'=>$row->id])}}" class="more-action"><i class="fa-solid fa-list"></i></a>
-                                    </div>
-                                  </div>
                                 </div>
                             </td>
                         </tr>

@@ -26,7 +26,7 @@
     </label>
   </div>
   <div class="laravel-search-group">
-    <input type="text" name="search" class="form-input" placeholder="{{ $placeholder ?? 'Search...' }}" value="{{ $currentSearch }}">
+    <input type="text" name="search" class="form-input" placeholder="{{ page_placeholder('search', $placeholder ?? 'Search...') }}" value="{{ $currentSearch }}">
     <button type="submit" class="select"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
     @if($currentSearch !== '')
       <a href="{{ url()->current() . (count(request()->except(['page', 'search'])) ? '?' . http_build_query(request()->except(['page', 'search'])) : '') }}" class="select">Reset</a>

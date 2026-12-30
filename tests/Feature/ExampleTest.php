@@ -17,5 +17,11 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('site/img/logo2.png', false);
+        $response->assertDontSee('admin/img/logo.png', false);
+
+        $styleCss = file_get_contents(public_path('site/css/style.css'));
+        $this->assertStringContainsString('max-height: 44px;', $styleCss);
+        $this->assertStringContainsString('padding-right: 24px;', $styleCss);
     }
 }

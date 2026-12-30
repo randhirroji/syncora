@@ -84,5 +84,6 @@
         <script src="{{asset('')}}admin/js/scripts.js"></script>
 
         @yield('js_after')
+        @include('partials.page_placeholders_script')
     </body>
 </html>

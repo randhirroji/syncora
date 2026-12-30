@@ -64,8 +64,11 @@
           <h3>All Holiday Master</h3>
           <div class="filters">
             @if(session()->get('pmz_user_type') == 'super_admin')
+                @include('partials.company_status_filter', ['action' => route('master_holiday'), 'formId' => 'masterHolidayFilterForm'])
                 <a href="javascript:void(0);" class="select" onclick="openExportModal();"><i class="fa-solid fa-file-import"></i> Import CSV</a>
                 <a href="{{asset('')}}sample_csv/master_holiday.csv" download="master_holiday.csv" class="select" onclick="return confirm('Are you sure?');"><i class="fa-solid fa-download"></i> Download Sample CSV</a>
+            @else
+                @include('partials.status_filter')
             @endif
           </div>
         </div>
@@ -75,6 +78,9 @@
               <thead>
                 <tr>
                   <th><input type="checkbox"></th>
+                  @if(session()->get('pmz_user_type') == 'super_admin')
+                    <th>Company Name</th>
+                  @endif
                     <th>Country Name</th>
                   <th>Name</th>
                   <th data-type="date" data-format="YYYY/MM/DD">Created Date</th>
@@ -87,6 +93,9 @@
                     @foreach ($list as $key=>$row)
                         <tr>
                           <td><input type="checkbox"></td>
+                          @if(session()->get('pmz_user_type') == 'super_admin')
+                            <td>{{$row->company_name ?: 'Syncora Admin'}}</td>
+                          @endif
                             <td>{{$row->country_name}}</td>
                           <td>{{$row->name}}</td>
                           <td>{{date('Y/m/d', strtotime($row->created_at))}}</td>

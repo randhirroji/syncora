@@ -120,7 +120,9 @@
                     <div class="col-md-6">
                       <div class="form-field">
                         <label for="logo">Comapny Icon <span class="req">*</span></label>
-                        <input class="form-input" id="logo" type="file" name="logo" placeholder=""  value="" />
+                        <input class="form-input" id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp" />
+                        <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                        <small id="logoError" class="text-danger d-none mt-1"></small>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -595,12 +597,7 @@
                 }
             }
 
-            var profile_images = document.getElementById("logo");
-            var profile_image = profile_images.files[0];
-            if(profile_image){
-                document.getElementById('logo').classList.remove('dangerBoader');
-            }else{
-                document.getElementById('logo').classList.add('dangerBoader');
+            if (!validateCompanyIconFile(true, true)) {
                 isReturn = false;
             }
             
@@ -613,5 +610,6 @@
             startDate: '0d'
         });
     </script>
+    @include('partials.company_icon_validation', ['iconRequired' => true])
 
 @endsection

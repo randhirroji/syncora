@@ -139,7 +139,9 @@
                         <label for="logo">Comapny Icon</label>
                         <div class="row">
                           <div class="col-sm-8">
-                            <input class="form-input" id="logo" type="file" name="logo" placeholder=""  value="" />
+                            <input class="form-input" id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp" />
+                            <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                            <small id="logoError" class="text-danger d-none mt-1"></small>
                           </div>
                           <div class="col-sm-4">
                             @if($details->logo)
@@ -622,6 +624,10 @@
                 }
             }
             
+            if (!validateCompanyIconFile(true, false)) {
+                isReturn = false;
+            }
+
             return isReturn;
         }
         $('#valid_till').datepicker({
@@ -631,5 +637,6 @@
             startDate: '0d'
         });
     </script>
+    @include('partials.company_icon_validation', ['iconRequired' => false])
 
 @endsection

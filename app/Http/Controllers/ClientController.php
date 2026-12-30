@@ -47,23 +47,21 @@ class ClientController extends Controller
         $validatedData = $request->validate([
                             'title' => 'required'
                         ]);
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'profile_image', false, null, 'profile logo')) {
+            return $errorResponse;
+        }
         // $loginCheck = Client::where('company_id',session()->get('pmz_user_company_id'))->where('title',$request->title)->first();
 
         if (1){
 
             $saveData = [];
             if ($image = $request->file('profile_image')){
-                $saveData['profile_image'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/client/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['profile_image']);
-
-
-                $destinationPath = public_path('/uploads/client');
-                $image->move($destinationPath, $saveData['profile_image']);
+                $fileName = $this->storeCompanyIconFile($image, null, 'client');
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['profile_image' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
+                }
+                $saveData['profile_image'] = $fileName;
             }
             $saveData['company_id'] = session()->get('pmz_user_company_id');
             $saveData['branch_id'] = $request->branch_id;
@@ -118,6 +116,10 @@ class ClientController extends Controller
                             'title' => 'required'
                         ]);
 
+        if ($errorResponse = $this->validateCompanyIconRequest($request, 'profile_image', false, null, 'profile logo')) {
+            return $errorResponse;
+        }
+
         $input = $request->all();
         $loginCheck = Client::where('id',$request->id)->first();
 
@@ -125,26 +127,12 @@ class ClientController extends Controller
 
             $saveData = [];
             if ($image = $request->file('profile_image')){
-                $saveData['profile_image'] = time().'.'.$image->getClientOriginalExtension();
-
-                $destinationPath = public_path('/uploads/client/thumbnail');
-                $img = Image::make($image->getRealPath());
-                $img->resize(100, null, function ($constraint) {
-                    $constraint->aspectRatio();
-                })->save($destinationPath.'/'.$saveData['profile_image']);
-
-
-                $destinationPath = public_path('/uploads/client');
-                $image->move($destinationPath, $saveData['profile_image']);
-
-                if($loginCheck->profile_image){
-                    if (file_exists(public_path('uploads/client/'.$loginCheck->profile_image))) {
-                        unlink(public_path('uploads/client/'.$loginCheck->profile_image));
-                    }
-                    if (file_exists(public_path('uploads/client/thumbnail/'.$loginCheck->profile_image))) {
-                        unlink(public_path('uploads/client/thumbnail/'.$loginCheck->profile_image));
-                    }
+                $fileName = $this->storeCompanyIconFile($image, $loginCheck->profile_image, 'client');
+                if ($fileName === null) {
+                    toastr()->error('Only JPG, PNG, GIF, BMP files are allowed.');
+                    return back()->withInput()->withErrors(['profile_image' => 'Only JPG, PNG, GIF, BMP files are allowed.']);
                 }
+                $saveData['profile_image'] = $fileName;
             }
             if($request->password){
                 $saveData['password'] = $request->password;

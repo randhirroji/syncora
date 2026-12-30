@@ -116,7 +116,9 @@
                             <div class="col-sm-8">
                                 <div class="form-field">  
                                     <label for="profile_image">Profile Image <span class="text-danger">*</span></label>
-                                    <input type="file" class="form-input" name="profile_image" id="profile_image" value="Logo">
+                                    <input type="file" class="form-input" name="profile_image" id="profile_image" accept=".jpg,.jpeg,.png,.gif,.bmp,image/jpeg,image/png,image/gif,image/bmp">
+                                    <small class="text-muted d-block mt-1">Allowed formats: JPG, PNG, GIF, BMP</small>
+                                    <small id="profile_image_error" class="text-danger d-none mt-1"></small>
                                 </div>
                             </div>
                             <div class="col-sm-4 text-right">
@@ -917,16 +919,10 @@
 
             
 
-            @if(!$details->profile_image)
-                var profile_images = document.getElementById("profile_image");
-                var profile_image = profile_images.files[0];
-                if(profile_image){
-                    document.getElementById('profile_image').classList.remove('dangerBoader');
-                }else{
-                    document.getElementById('profile_image').classList.add('dangerBoader');
-                    isReturn = false;
-                }
-            @endif
+            @php($profileImageRequired = !$details->profile_image)
+            if (!validateAllowedImageFile('profile_image', 'profile_image_error', true, {{ $profileImageRequired ? 'true' : 'false' }}, 'profile image')) {
+                isReturn = false;
+            }
 
             if(p_country){
                 document.getElementById('p_country_div').classList.remove('dangerBoader');
@@ -1029,4 +1025,10 @@
            }
         }
     </script>
+    @include('partials.company_icon_validation', [
+        'iconInputId' => 'profile_image',
+        'iconErrorId' => 'profile_image_error',
+        'iconRequired' => !$details->profile_image,
+        'iconLabel' => 'profile image',
+    ])
 @endsection

@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>pmz</title>
+  <title>Syncora</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="{{asset('')}}site/img/favIcon.png" rel="icon">
+  <link href="{{asset('')}}image/favicon.png" rel="icon">
   <link href="{{asset('')}}site/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
@@ -41,7 +41,7 @@
     <div class="container">
       <div class="header-container d-flex align-items-center">
         <div class="logo mr-auto">
-          <a href="index.html"><img src="{{asset('')}}site/img/logo.png" alt="" class="img-fluid"></a>
+          <a href="{{ url('/') }}"><img src="{{asset('')}}site/img/logo2.png" alt="Syncora" class="img-fluid"></a>
         </div>
 
         <nav class="nav-menu d-none d-lg-block donorFind">
@@ -110,7 +110,7 @@
     <!-- ======= features Section ======= -->
     <section id="features" class="features gensection pb-0">
       <div class="container">
-        <div class="text-center featuresHeading">features of <span style="color: #000;">PMZ</span></div>
+        <div class="text-center featuresHeading">features of <span style="color: #000;">Syncora</span></div>
         <div class="aboutText">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse consectetur lacus in libero finibus hendrerit. Integer sed commodo leo. Sed sit amet risus orci. Aenean finibus egestas feugiat. Pellentesque vitae leo placerat, porta nibh sed, rutrum ante.</div>
         <div class="row">
           <div class="col-lg-12">
@@ -286,7 +286,7 @@
           <div class="col-lg-5 pt-4 pt-lg-0" data-aos="fade-right" data-aos-delay="200">
             <h2 class="lessH2">
               <div class="lessH2Top"><span class="platformMicroFont">how</span></div>
-              <div><span class="platformSmallFont" style="color: #929397;">pmz</span></div>
+              <div><span class="platformSmallFont" style="color: #929397;">syncora</span></div>
               <div class="makeVideoLineMid"><span class="platformMicroFont">showcase</span></div>
               <div><span class="platformSmallFont" style="color: #929397;">see it</span></div>
               <div class="makeVideoLineLast"><span class="platformMicroFont">in action!</span></div>
@@ -479,7 +479,7 @@
         </div>
         <div class="contactInfoAdd">
           <div class="contactInfoAddTitle contactInfoMailOnly">Email :</div>
-          <div class="contactInfoAddTitle" style="color: #000;">info@pmz.co.in</div>
+          <div class="contactInfoAddTitle" style="color: #000;">info@syncora.co.in</div>
         </div>
       </div>
     </div>
@@ -488,7 +488,7 @@
   <footer id="footer">
     <div class="container">
       <ul class="list-unstyled footerList mb-0">
-        <li>&#169;Copyright <span id="footerYear"></span> pmz, All Rights Reserved.</li>
+        <li>&#169;Copyright <span id="footerYear"></span> syncora, All Rights Reserved.</li>
         <li>|</li>
         <li>Created by <a href="http://zabingo.com/" target="_blank">Zabingo Softwares</a></li>
       </ul>

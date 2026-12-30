@@ -18,13 +18,19 @@ class MasterHolidayController extends Controller
 
     public function list(Request $request){
         $data = [];
-        $query = Holiday_master::select(['holiday_masters.*','countries.name as country_name'])
-                        ->leftJoin('countries', 'countries.id', '=', 'holiday_masters.country_id');
+        $query = Holiday_master::select(['holiday_masters.*','countries.name as country_name','companies.name as company_name'])
+                        ->leftJoin('countries', 'countries.id', '=', 'holiday_masters.country_id')
+                        ->leftJoin('companies', 'companies.id', '=', 'holiday_masters.company_id');
         $perPage = $this->getPerPage($request);
-        $search = $this->applyTableSearch($query, ['holiday_masters.name', 'countries.name'], $request);
+        $companyId = $this->applyCompanyFilter($query, 'holiday_masters.company_id', $request, 'global');
+        $status = $this->applyStatusFilter($query, 'holiday_masters.status', $request);
+        $search = $this->applyTableSearch($query, ['holiday_masters.name', 'countries.name', 'companies.name'], $request);
         $data['list'] = $query->orderBy('holiday_masters.created_at','DESC')->paginate($perPage)->withQueryString();
         $data['search'] = $search;
         $data['per_page'] = $perPage;
+        $data['status'] = $status;
+        $data['company_id'] = $companyId;
+        $data['company_options'] = $this->getCompanyFilterOptions();
         $data['total_count'] = Holiday_master::count();
         $data['active_count'] = Holiday_master::where('status',1)->count();
         $data['recently_added'] = Holiday_master::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->count();
